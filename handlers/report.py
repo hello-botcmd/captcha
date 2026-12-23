@@ -1,3 +1,4 @@
+# language: Python, file: handlers/report.py, target: python-telegram-bot>=22.7
 from telegram import Update
 from telegram.constants import ParseMode
 from telegram.ext import CommandHandler, ContextTypes
@@ -39,7 +40,8 @@ async def cmd_report(update: Update, context: ContextTypes.DEFAULT_TYPE):
     else:
         await reply_ephemeral(update, await t(update.effective_user.id, "report_usage"))
         return
-if not target:
+
+    if not target:
         return
 
     reporter = update.effective_user
